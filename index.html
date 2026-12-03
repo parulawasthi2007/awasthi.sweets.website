@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover traditional sweets, namkeen, cakes and snacks at Awasthi Sweets in Matiyari, Gomti Nagar, Lucknow.">
+  <title>Awasthi Sweets | Tradition, Served with Love</title>
+  <style>
+    :root {
+      --wine: #651d2c;
+      --wine-dark: #42121e;
+      --cream: #fbf6ee;
+      --ivory: #fffdf9;
+      --gold: #b58a4a;
+      --ink: #2d2522;
+      --muted: #766b64;
+      --line: #eadfce;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--ivory); font-family: Arial, Helvetica, sans-serif; line-height: 1.6; }
+    a { color: inherit; }
+    .topline { height: 5px; background: var(--gold); }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(255,253,249,.96); border-bottom: 1px solid var(--line); backdrop-filter: blur(10px); }
+    .nav { max-width: 1160px; margin: auto; padding: 15px 24px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .brand { color: var(--wine); font-family: Georgia, 'Times New Roman', serif; font-size: 25px; font-weight: bold; letter-spacing: .3px; text-decoration: none; }
+    .brand small { display: block; color: var(--gold); font: 10px Arial, sans-serif; letter-spacing: 3px; text-transform: uppercase; }
+    nav { display: flex; gap: 25px; flex-wrap: wrap; }
+    nav a { text-decoration: none; color: #51443e; font-size: 14px; }
+    nav a:hover { color: var(--wine); }
+    .hero { background: radial-gradient(circle at 80% 30%, rgba(181,138,74,.2), transparent 28%), linear-gradient(115deg, var(--wine-dark), var(--wine)); color: white; }
+    .hero-inner { max-width: 1160px; margin: auto; padding: 92px 24px 100px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 50px; align-items: center; }
+    .eyebrow { color: #e5c894; text-transform: uppercase; letter-spacing: 3px; font-size: 12px; font-weight: bold; }
+    h1,h2,h3 { font-family: Georgia, 'Times New Roman', serif; line-height: 1.15; }
+    h1 { font-size: clamp(42px, 6vw, 68px); margin: 18px 0; font-weight: 500; }
+    .hero p { max-width: 560px; color: #f1e4dc; font-size: 17px; }
+    .actions { display: flex; gap: 13px; flex-wrap: wrap; margin-top: 28px; }
+    .btn { display: inline-block; padding: 12px 21px; border-radius: 3px; text-decoration: none; font-weight: bold; font-size: 14px; transition: .2s; }
+    .btn-gold { background: var(--gold); color: #241710; }
+    .btn-outline { border: 1px solid rgba(255,255,255,.65); color: white; }
+    .btn:hover { transform: translateY(-2px); }
+    .hero-art { min-height: 310px; border: 1px solid rgba(229,200,148,.6); border-radius: 48% 48% 8px 8px; display: grid; place-items: center; background: linear-gradient(145deg, rgba(255,255,255,.10), rgba(255,255,255,.02)); position: relative; overflow: hidden; }
+    .hero-art:before,.hero-art:after { content: ""; position: absolute; border: 1px solid rgba(229,200,148,.35); border-radius: 50%; width: 230px; height: 230px; }
+    .hero-art:after { width: 280px; height: 280px; }
+    .sweet-mark { position: relative; z-index: 1; text-align: center; color: #f3d9aa; font-family: Georgia,serif; font-size: 76px; }
+    .sweet-mark span { display: block; font-size: 13px; letter-spacing: 4px; text-transform: uppercase; }
+    section { padding: 76px 24px; }
+    .container { max-width: 1100px; margin: auto; }
+    .section-head { text-align: center; max-width: 650px; margin: 0 auto 38px; }
+    .section-head .eyebrow { color: var(--gold); }
+    h2 { color: var(--wine); font-size: clamp(30px,4vw,42px); margin: 10px 0 14px; font-weight: 500; }
+    .section-head p,.muted { color: var(--muted); }
+    .collections { background: var(--cream); }
+    .cards { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; }
+    .card { background: var(--ivory); border: 1px solid var(--line); padding: 27px 21px; min-height: 205px; text-align: center; transition: .2s; }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 12px 28px rgba(58,34,20,.08); }
+    .card .symbol { width: 62px; height: 62px; border: 1px solid #d9c39e; border-radius: 50%; margin: 0 auto 16px; display: grid; place-items: center; color: var(--wine); font: 27px Georgia,serif; }
+    .card h3 { color: var(--wine); font-size: 22px; margin: 0 0 8px; font-weight: 500; }
+    .card p { color: var(--muted); font-size: 14px; margin: 0; }
+    .story-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 55px; align-items: center; }
+    .story-panel { background: var(--cream); border: 1px solid var(--line); padding: 42px; }
+    .story-panel .big { font: 54px Georgia,serif; color: var(--gold); }
+    .story-copy p { color: var(--muted); }
+    .story-copy h2 { text-align: left; }
+    .contact { background: var(--wine-dark); color: white; }
+    .contact h2 { color: white; }
+    .contact .section-head p { color: #e8d9d1; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; }
+    .contact-card { border: 1px solid rgba(255,255,255,.2); padding: 28px; background: rgba(255,255,255,.04); }
+    .contact-card h3 { color: #e5c894; font-size: 23px; font-weight: 500; }
+    .contact-card p { color: #eee0d8; }
+    .contact-card a { color: #f0d7a9; }
+    form { display: grid; gap: 12px; }
+    input,select,textarea { width: 100%; padding: 12px 13px; border: 1px solid #d9c9b9; border-radius: 3px; background: #fffdf9; color: var(--ink); font: inherit; }
+    textarea { min-height: 105px; resize: vertical; }
+    button { border: 0; cursor: pointer; font: inherit; }
+    .form-note { font-size: 12px; color: #e8d9d1; margin: 0; }
+    footer { padding: 24px; text-align: center; background: #2c1018; color: #d9c8bd; font-size: 13px; }
+    @media (max-width: 760px) {
+      .nav { align-items: flex-start; flex-direction: column; }
+      nav { gap: 13px; }
+      .hero-inner,.story-grid,.contact-grid { grid-template-columns: 1fr; }
+      .hero-inner { padding-top: 65px; }
+      .hero-art { min-height: 230px; }
+      .cards { grid-template-columns: repeat(2,1fr); }
+      section { padding: 58px 20px; }
+      .story-panel { padding: 28px; }
+    }
+    @media (max-width: 420px) { .cards { grid-template-columns: 1fr; } nav a { font-size: 13px; } }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#home">Awasthi Sweets<small>Tradition • Taste • Togetherness</small></a>
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#collection">Our Collection</a><a href="#story">Our Story</a><a href="#contact">Find Us</a><a href="#enquiry">Enquiry</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div>
+          <div class="eyebrow">A little sweetness for every occasion</div>
+          <h1>Tradition,<br>served with love.</h1>
+          <p>Discover a delightful selection of traditional sweets, savoury namkeen, cakes and snacks at Awasthi Sweets.</p>
+          <div class="actions">
+            <a class="btn btn-gold" href="#collection">Explore our collection</a>
+            <a class="btn btn-outline" href="#enquiry">Make an enquiry</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Decorative Awasthi Sweets emblem">
+          <div class="sweet-mark">अ<br><span>Made for moments</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="collections" id="collection">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Something for every craving</div>
+          <h2>Explore Our Collection</h2>
+          <p>From familiar favourites to treats for celebrations, explore the categories available at our store.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><div class="symbol">✧</div><h3>Traditional Sweets</h3><p>Classic Indian mithai for everyday treats and special occasions.</p></article>
+          <article class="card"><div class="symbol">❖</div><h3>Namkeen</h3><p>Savoury favourites to add a little crunch to your day.</p></article>
+          <article class="card"><div class="symbol">♡</div><h3>Cakes</h3><p>Cakes for birthdays, celebrations and sweet moments.</p></article>
+          <article class="card"><div class="symbol">✦</div><h3>Snacks</h3><p>Quick bites and familiar snacks for every time of day.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="story">
+      <div class="container story-grid">
+        <div class="story-panel"><div class="big">Since</div><div style="font:42px Georgia,serif;color:#651d2c">Day One</div><p class="muted">A neighbourhood stop for everyday cravings and celebrations.</p></div>
+        <div class="story-copy">
+          <div class="eyebrow" style="color:#b58a4a">A neighbourhood favourite</div>
+          <h2>Our Story</h2>
+          <p>Awasthi Sweets is a local sweets and snacks business based in Matiyari, Gomti Nagar, Lucknow. Over the past two years, it has served customers looking for traditional sweets, namkeen, cakes and snacks.</p>
+          <p>Our website brings the store's offerings and essential information together in one easy-to-use place, helping customers discover the business and make enquiries.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Visit or get in touch</div>
+          <h2>Find Awasthi Sweets</h2>
+          <p>We welcome walk-in customers. For product and order enquiries, use the enquiry form or visit the store.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Visit Our Store</h3>
+            <p><strong>Location</strong><br>Matiyari, Gomti Nagar, Lucknow, Uttar Pradesh</p>
+            <p><a href="https://www.google.com/maps/search/?api=1&query=Awasthi+Sweets+Matiyari+Gomti+Nagar+Lucknow" target="_blank" rel="noopener">Open location in Google Maps ↗</a></p>
+            <p><strong>Orders</strong><br>Walk-in and phone enquiries</p>
+          </div>
+          <div class="contact-card" id="enquiry">
+            <h3>Send an Enquiry</h3>
+            <form id="enquiryForm">
+              <input id="customerName" type="text" placeholder="Your name" aria-label="Your name" required>
+              <input id="customerPhone" type="tel" placeholder="Phone number" aria-label="Phone number" required>
+              <select id="category" aria-label="What are you enquiring about?" required>
+                <option value="">Select a category</option><option>Traditional Sweets</option><option>Namkeen</option><option>Cakes</option><option>Snacks</option><option>Other</option>
+              </select>
+              <textarea id="message" placeholder="Tell us what you would like to know..." aria-label="Your message" required></textarea>
+              <button class="btn btn-gold" type="submit">Prepare Enquiry</button>
+              <p class="form-note">This demo form prepares a message for you to copy. It does not send or store personal information.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>© <span id="year"></span> Awasthi Sweets · Matiyari, Gomti Nagar, Lucknow</footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('enquiryForm').addEventListener('submit', async function (event) {
+      event.preventDefault();
+      const text = `Awasthi Sweets Enquiry\nName: ${document.getElementById('customerName').value}\nPhone: ${document.getElementById('customerPhone').value}\nCategory: ${document.getElementById('category').value}\nMessage: ${document.getElementById('message').value}`;
+      try {
+        await navigator.clipboard.writeText(text);
+        alert('Your enquiry has been copied. Please share it with the business through its verified contact channel.');
+      } catch (e) {
+        window.prompt('Copy your enquiry message:', text);
+      }
+    });
+  </script>
+</body>
+</html>
